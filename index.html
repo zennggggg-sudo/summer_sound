@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>청량 노래 정리</title>
+<meta name="claude:search" content="좋아하는 중소 남자 아이돌의 청량한 노래를 직접 분류해 적어둔 개인 노래 목록 페이지. 음반 뒷면 트랙리스트처럼 한 줄씩 나오고, 곡 제목을 누르면 유튜브에서 재생된다. 최애만 모아보거나 검색할 수 있다. 흰 바탕에 하늘색 포인트의 밝은 디자인.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1d3a56;--sub:#7b94a8;--sky:#5bbcf0;--deep:#2b8cc9;--line:#cfe8f7;--mark:#c6e9fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:40px 20px 72px}
+h1{font-family:'Nanum Pen Script','Gowun Dodum',cursive;font-weight:400;font-size:48px;line-height:1.1;margin:0}
+.sub{color:var(--sub);margin:4px 0 22px}
+.tools{display:flex;gap:20px;align-items:baseline}
+input{flex:1;min-width:0;border:0;border-bottom:1.5px solid var(--line);padding:4px 0;font:inherit;color:var(--ink);background:none;border-radius:0}
+input:focus{outline:none;border-bottom-color:var(--sky)}
+.tg{background:none;border:0;padding:0 2px;font:inherit;color:var(--deep);cursor:pointer;text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:4px}
+.tg[aria-pressed=true]{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+a:focus-visible,.tg:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:18px;overflow-x:auto;background:#fff;margin-top:16px;padding:10px 0 8px;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;padding:0 2px;font:inherit;color:var(--sub);cursor:pointer;white-space:nowrap}
+.tab[aria-pressed=true]{color:var(--ink);background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.tab:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+section{margin-top:28px}
+h2{font-family:'Nanum Pen Script','Gowun Dodum',cursive;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 6px}
+h2 small{font-family:'Gowun Dodum',sans-serif;font-size:14px;color:var(--sub);margin-left:8px}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+li{counter-increment:n;display:grid;grid-template-columns:2.2em 1fr auto;gap:0 10px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--line)}
+li::before{content:counter(n,decimal-leading-zero);color:var(--sub);font-size:13px}
+.t{color:var(--ink);text-decoration:none;justify-self:start;overflow-wrap:anywhere}
+.t:hover{color:var(--deep);text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:4px}
+.t.f{background:linear-gradient(transparent 55%,var(--mark) 55%)}
+.a{color:var(--sub);font-size:14px;text-align:right}
+.empty{color:var(--sub);margin-top:40px}
+@media(max-width:480px){li{grid-template-columns:2.2em 1fr}.a{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<main>
+<h1>청량 노래 정리</h1>
+<p class="sub" id="count"></p>
+<div class="tools"><input id="q" type="search" placeholder="곡이나 그룹 찾기" aria-label="검색"><button class="tg" id="fav" aria-pressed="false">최애만</button></div>
+<nav class="nav" id="nav"></nav>
+<div id="out"></div>
+</main>
+<script>
+var V={A:'R_SsW91HNPw',B:'CUa5JD6QCmA'};
+var G=[['c','청춘깔'],['p','시끄러운 사운드, 밀고 나가는 느낌'],['s','비교적 잔잔, 솜사탕 느낌 ?'],['y','그냥 대놓고 여름청량'],['u','나머지는 .. 딱히 묶어서 분류하기 애매 ..']];
+// 그룹|가수|곡명|재생목록|초|최애
+var R=['c|TWS|Dream With Us|A|3797|1','c|BOYNEXTDOOR|Fadeaway|A|1643|1','c|TWS|hey! hey!|A|203|1','c|NCT DREAM|Trigger the fever|B|1721|0','c|EVNNE|keshiki|A|3149|1',
+'p|RIIZE|SOAR|B|1169|1','p|ZEROBASEONE|LOVEPOCALYPSE|A|586|0','p|ZEROBASEONE|Star eyes|A|3556|1','p|ZEROBASEONE|D-day|B|2570|0','p|DRIPPIN|OVERDRIVE|B|2382|0',
+'s|FANTASY BOYS|분명 그녀가 나를 보고 웃잖아|A|1442|0','s|ONEUS|Airplane|B|200|0','s|LUCY|HIGHLIGHT|B|1541|0','s|ONEWE|Scenario|A|3333|0',
+'y|AmbiO|BLUE SPLASH|A|0|0','y|WHIB|first love never die (ENG)|A|1114|0','y|PLAVE|여섯 번째 여름|A|2207|0','y|DRIPPIN|weekend|A|2605|0','y|ONF|Complete|B|800|0','y|CIX|LOST|B|612|0',
+'u|ENHYPEN|Shout out|B|2761|1','u|AHOF|just say yes|A|2414|1','u|ASCENDER|BACK 2 ME|A|395|0','u|AHOF|our story|A|777|0','u|hrtz.wav|NINETEEN|A|950|0','u|EVNNE|Badder love|A|1284|0','u|POW|항상 그 자리에 있어|A|1816|0','u|UNIVERSE LEAGUE|Butterfly|A|2007|0','u|TWS|내일이 되어줄게|A|2783|0','u|B:DAWN|유월의 날씨|A|2957|0','u|BOYS II PLANET|how to fly|A|3978|0','u|The Wind|ISLAND|B|0|0','u|The Wind|WE GO|B|984|0','u|n.SSign|Spice|B|411|0','u|RIIZE|In a Loop|B|1363|0','u|TRENDZ|위로위로|B|1928|0','u|NCT DREAM|on the way|B|2127|0'];
+var S=R.map(function(r){var p=r.split('|');return{g:p[0],a:p[1],t:p[2],u:'https://www.youtube.com/watch?v='+V[p[3]]+(p[4]>0?'&t='+p[4]+'s':''),f:p[5]==='1'}});
+var SH={c:'청춘깔',p:'밀고 나가는 느낌',s:'솜사탕',y:'여름청량',u:'나머지'};
+var K={'TWS':'투어스','BOYNEXTDOOR':'보이넥스트도어','NCT DREAM':'엔시티 드림','EVNNE':'이븐','RIIZE':'라이즈','ZEROBASEONE':'제로베이스원','DRIPPIN':'드리핀','FANTASY BOYS':'판타지보이즈','ONEUS':'원어스','LUCY':'루시','ONEWE':'원위','AmbiO':'엠비오','WHIB':'휘브','PLAVE':'플레이브','ONF':'온앤오프','CIX':'씨아이엑스','ENHYPEN':'엔하이픈','AHOF':'아홉','ASCENDER':'어센더','UNIVERSE LEAGUE':'유니버스리그','BOYS II PLANET':'보이즈플래닛 보이즈2플래닛 보이즈투플래닛 보이즈플래닛2 보플 보플2','The Wind':'더윈드','n.SSign':'엔싸인','TRENDZ':'트렌드지','hrtz.wav':'하츠웨이브','POW':'파우','B:DAWN':'비던'};
+function nm(x){return x.toLowerCase().replace(/[\s.]/g,'')}
+function ok(s){return (!onlyFav||s.f)&&nm(s.t+' '+s.a+' '+(K[s.a]||'')).indexOf(kw)>-1}
+var onlyFav=false,kw='',cur='all',out=document.getElementById('out'),nav=document.getElementById('nav');
+document.getElementById('count').textContent='지금까지 '+S.length+'곡 · 제목을 누르면 유튜브에서 그 부분부터 나와';
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+nav.innerHTML=[['all','전체']].concat(G.map(function(g){return [g[0],SH[g[0]]]})).map(function(t){var n=S.filter(function(s){return (t[0]==='all'||s.g===t[0])&&ok(s)}).length;return '<button class="tab" data-k="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+' '+n+'</button>'}).join('');
+var h=G.filter(function(g){return cur==='all'||g[0]===cur}).map(function(g){
+var rows=S.filter(function(s){return s.g===g[0]&&ok(s)});
+if(!rows.length)return '';
+return '<section><h2>'+g[1]+'<small>'+rows.length+'곡</small></h2><ol>'+rows.map(function(s){return '<li><a class="t'+(s.f?' f':'')+'" href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.t)+'</a><span class="a">'+esc(s.a)+'</span></li>'}).join('')+'</ol></section>'}).join('');
+out.innerHTML=h||'<p class="empty">맞는 노래가 없어. 검색어나 최애만 버튼을 바꿔봐.</p>'}
+nav.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k){cur=k;draw()}});
+document.getElementById('q').addEventListener('input',function(e){kw=nm(e.target.value);draw()});
+document.getElementById('fav').addEventListener('click',function(e){onlyFav=!onlyFav;e.target.setAttribute('aria-pressed',onlyFav);draw()});
+draw();
+</script>
+</body>
+</html>
