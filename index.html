@@ -1,82 +1,479 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<title>🌊</title>
-<meta name="claude:search" content="좋아하는 중소 남자 아이돌의 청량한 노래를 직접 분류해 적어둔 개인 노래 목록 페이지. 음반 뒷면 트랙리스트처럼 한 줄씩 나오고, 곡 제목을 누르면 유튜브에서 재생된다. 최애만 모아보거나 검색할 수 있다. 흰 바탕에 하늘색 포인트의 밝은 디자인.">
+<meta charset="UTF-8">
+<title>남돌은 청량 🌊</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Dodum&display=swap" rel="stylesheet">
+
 <style>
-:root{color-scheme:light;--ink:#1d3a56;--sub:#7b94a8;--sky:#5bbcf0;--deep:#2b8cc9;--line:#cfe8f7;--mark:#c6e9fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:#fff;color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5}
-main{max-width:640px;margin:0 auto;padding:40px 20px 72px}
-h1{font-family:'Nanum Pen Script','Gowun Dodum',cursive;font-weight:400;font-size:48px;line-height:1.1;margin:0}
-.sub{color:var(--sub);margin:4px 0 22px}
-.tools{display:flex;gap:20px;align-items:baseline}
-input{flex:1;min-width:0;border:0;border-bottom:1.5px solid var(--line);padding:4px 0;font:inherit;color:var(--ink);background:none;border-radius:0}
-input:focus{outline:none;border-bottom-color:var(--sky)}
-.tg{background:none;border:0;padding:0 2px;font:inherit;color:var(--deep);cursor:pointer;text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:4px}
-.tg[aria-pressed=true]{background:linear-gradient(transparent 55%,var(--mark) 55%)}
-a:focus-visible,.tg:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:10}
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:18px;overflow-x:auto;background:#fff;margin-top:16px;padding:10px 0 8px;border-bottom:1.5px solid var(--line);scrollbar-width:none}
+:root{
+  --ink:#1d3a56;
+  --sub:#7b94a8;
+  --sky:#5bbcf0;
+  --deep:#2b8cc9;
+  --line:#cfe8f7;
+  --mark:#c6e9fb;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#fff;
+  color:var(--ink);
+  font-family:'Gowun Dodum','Apple SD Gothic Neo',sans-serif;
+  line-height:1.5;
+}
+
+main{
+  max-width:900px;
+  margin:auto;
+  padding:40px 20px 72px;
+}
+
+h1,h2,.hand{
+  font-family:'Nanum Pen Script',cursive;
+  font-weight:400;
+}
+
+h1{
+  font-size:48px;
+  line-height:1.1;
+  margin:0;
+}
+
+h2{
+  font-size:30px;
+  margin:0 0 8px;
+}
+
+.sub{
+  color:var(--sub);
+  margin:5px 0 22px;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+input,select{
+  color:var(--ink);
+  background:white;
+  border:0;
+  border-bottom:1.5px solid var(--line);
+  padding:8px 4px;
+  min-width:0;
+}
+
+input:focus,select:focus{
+  outline:none;
+  border-bottom-color:var(--sky);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible{
+  outline:2px solid var(--sky);
+  outline-offset:3px;
+}
+
+/* 검색 */
+.tools{
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.tools input{
+  flex:1;
+  width:0;
+}
+
+/* 카테고리 */
+.nav{
+  display:flex;
+  gap:18px;
+  overflow-x:auto;
+  background:white;
+  margin-top:16px;
+  padding:10px 0 8px;
+  border-bottom:1.5px solid var(--line);
+  scrollbar-width:none;
+}
+
 .nav::-webkit-scrollbar{display:none}
-.tab{flex:none;background:none;border:0;padding:0 2px;font:inherit;color:var(--sub);cursor:pointer;white-space:nowrap}
-.tab[aria-pressed=true]{color:var(--ink);background:linear-gradient(transparent 55%,var(--mark) 55%)}
-.tab:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+.tab{
+  flex:none;
+  background:none;
+  border:0;
+  color:var(--sub);
+  padding:0 2px;
+  white-space:nowrap;
+}
+
+.tab[aria-pressed=true]{
+  color:var(--ink);
+  background:linear-gradient(transparent 55%,var(--mark) 55%);
+}
+
+/* 노래 목록 */
 section{margin-top:28px}
-h2{font-family:'Nanum Pen Script','Gowun Dodum',cursive;font-weight:400;font-size:30px;line-height:1.2;margin:0 0 6px}
-h2 small{font-family:'Gowun Dodum',sans-serif;font-size:14px;color:var(--sub);margin-left:8px}
-ol{list-style:none;margin:0;padding:0;counter-reset:n}
-li{counter-increment:n;display:grid;grid-template-columns:2.2em 1fr auto;gap:0 10px;align-items:baseline;padding:9px 0;border-bottom:1px dotted var(--line)}
-li::before{content:counter(n,decimal-leading-zero);color:var(--sub);font-size:13px}
-.t{color:var(--ink);text-decoration:none;justify-self:start;overflow-wrap:anywhere}
-.t:hover{color:var(--deep);text-decoration:underline;text-decoration-color:var(--sky);text-underline-offset:4px}
-.t.f{background:linear-gradient(transparent 55%,var(--mark) 55%)}
-.a{color:var(--sub);font-size:14px;text-align:right}
-.empty{color:var(--sub);margin-top:40px}
-@media(max-width:480px){li{grid-template-columns:2.2em 1fr}.a{grid-column:2;text-align:left}}
+
+h2 small{
+  font-family:'Gowun Dodum',sans-serif;
+  font-size:14px;
+  color:var(--sub);
+  margin-left:8px;
+}
+
+ol{
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:n;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:24px;
+  align-items:start;
+}
+
+li{
+  counter-increment:n;
+  display:grid;
+  grid-template-columns:2em minmax(0,1fr);
+  gap:0 6px;
+  align-items:baseline;
+  padding:9px 0;
+  border-bottom:1px dotted var(--line);
+}
+
+li::before{
+  content:counter(n,decimal-leading-zero);
+  color:var(--sub);
+  font-size:13px;
+  grid-row:1 / span 2;
+}
+
+.song-title{
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  justify-self:start;
+  width:fit-content;
+  max-width:100%;
+}
+
+.artist{
+  grid-column:2;
+  color:var(--sub);
+  font-size:12px;
+  text-align:left;
+}
+
+.empty{
+  color:var(--sub);
+  margin-top:40px;
+}
+
+@media(max-width:480px){
+  main{padding:30px 18px 60px}
+  ol{column-gap:14px}
+  li{
+    grid-template-columns:1.8em minmax(0,1fr);
+    gap:0 4px;
+  }
+  .song-title{font-size:13px}
+  .artist{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 <main>
-<h1>청량 노래 정리</h1>
+
+<h1>남돌은 청량</h1>
 <p class="sub" id="count"></p>
-<div class="tools"><input id="q" type="search" placeholder="곡이나 그룹 찾기" aria-label="검색"><button class="tg" id="fav" aria-pressed="false">최애만</button></div>
+
+<div class="tools">
+  <input id="q" type="search" placeholder="곡이나 그룹 찾기">
+</div>
+
 <nav class="nav" id="nav"></nav>
 <div id="out"></div>
+
 </main>
+
 <script>
-var V={A:'R_SsW91HNPw',B:'CUa5JD6QCmA'};
-var G=[['c','스포츠물, 청춘'],['p','포텐 빵'],['s','무난청량'],['y','여름청량'],['u','미정']];
-// 그룹|가수|곡명|재생목록|초|최애
-var R=['c|TWS|Dream With Us|A|3797|1','c|BOYNEXTDOOR|Fadeaway|A|1643|1','c|TWS|hey! hey!|A|203|1','c|NCT DREAM|Trigger the fever|B|1721|0','c|EVNNE|keshiki|A|3149|1',
-'p|RIIZE|SOAR|B|1169|1','p|ZEROBASEONE|LOVEPOCALYPSE|A|586|0','p|ZEROBASEONE|Star eyes|A|3556|1','p|ZEROBASEONE|D-day|B|2570|0','p|DRIPPIN|OVERDRIVE|B|2382|0',
-'s|FANTASY BOYS|분명 그녀가 나를 보고 웃잖아|A|1442|0','s|ONEUS|Airplane|B|200|0','s|LUCY|HIGHLIGHT|B|1541|0','s|ONEWE|Scenario|A|3333|0',
-'y|AmbiO|BLUE SPLASH|A|0|0','y|WHIB|first love never die (ENG)|A|1114|0','y|PLAVE|여섯 번째 여름|A|2207|0','y|DRIPPIN|weekend|A|2605|0','y|ONF|Complete|B|800|0','y|CIX|LOST|B|612|0',
-'u|ENHYPEN|Shout out|B|2761|1','u|AHOF|just say yes|A|2414|1','u|ASCENDER|BACK 2 ME|A|395|0','u|AHOF|our story|A|777|0','u|hrtz.wav|NINETEEN|A|950|0','u|EVNNE|Badder love|A|1284|0','u|POW|항상 그 자리에 있어|A|1816|0','u|UNIVERSE LEAGUE|Butterfly|A|2007|0','u|TWS|내일이 되어줄게|A|2783|0','u|B:DAWN|유월의 날씨|A|2957|0','u|BOYS II PLANET|how to fly|A|3978|0','u|The Wind|ISLAND|B|0|0','u|The Wind|WE GO|B|984|0','u|n.SSign|Spice|B|411|0','u|RIIZE|In a Loop|B|1363|0','u|TRENDZ|위로위로|B|1928|0','u|NCT DREAM|on the way|B|2127|0'];
-var S=R.map(function(r){var p=r.split('|');return{g:p[0],a:p[1],t:p[2],u:'https://www.youtube.com/watch?v='+V[p[3]]+(p[4]>0?'&t='+p[4]+'s':''),f:p[5]==='1'}});
-var SH={c:'청춘깔',p:'밀고 나가는 느낌',s:'솜사탕',y:'여름청량',u:'나머지'};
-var K={'TWS':'투어스','BOYNEXTDOOR':'보이넥스트도어','NCT DREAM':'엔시티 드림','EVNNE':'이븐','RIIZE':'라이즈','ZEROBASEONE':'제로베이스원','DRIPPIN':'드리핀','FANTASY BOYS':'판타지보이즈','ONEUS':'원어스','LUCY':'루시','ONEWE':'원위','AmbiO':'엠비오','WHIB':'휘브','PLAVE':'플레이브','ONF':'온앤오프','CIX':'씨아이엑스','ENHYPEN':'엔하이픈','AHOF':'아홉','ASCENDER':'어센더','UNIVERSE LEAGUE':'유니버스리그','BOYS II PLANET':'보이즈플래닛 보이즈2플래닛 보이즈투플래닛 보이즈플래닛2 보플 보플2','The Wind':'더윈드','n.SSign':'엔싸인','TRENDZ':'트렌드지','hrtz.wav':'하츠웨이브','POW':'파우','B:DAWN':'비던'};
-function nm(x){return x.toLowerCase().replace(/[\s.]/g,'')}
-function ok(s){return (!onlyFav||s.f)&&nm(s.t+' '+s.a+' '+(K[s.a]||'')).indexOf(kw)>-1}
-var onlyFav=false,kw='',cur='all',out=document.getElementById('out'),nav=document.getElementById('nav');
-document.getElementById('count').textContent='지금까지 '+S.length+'곡 · 제목을 누르면 유튜브에서 그 부분부터 나와';
-function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+// 카테고리 목록
+var G=[
+  ['c','청춘·벅참'],
+  ['h','하이틴·통통'],
+  ['m','몽환·신비'],
+  ['y','여름·바다'],
+  ['s','이지·산뜻'],
+  ['q','청량·질주'],
+  ['n','노을·잔잔'],
+  ['k','커버곡'],
+  ['u','미정']
+];
+
+// 카테고리 이름
+var SH={
+  c:'청춘·벅참',
+  h:'하이틴·통통',
+  m:'몽환·신비',
+  y:'여름·바다',
+  s:'이지·산뜻',
+  q:'청량·질주',
+  n:'노을·잔잔',
+  k:'커버곡',
+  u:'미정'
+};
+
+// 노래 목록
+// 형식: '카테고리|가수|노래 제목'
+//
+// 노래 추가: 아래에 한 줄 복사해서 추가
+// 카테고리 이동: 맨 앞의 카테고리 코드만 변경
+// 노래 삭제: 해당 줄 삭제
+
+var R=[
+
+  // 청춘·벅참
+  'c|TWS|Dream With Us',
+  'c|TWS|hey! hey!',
+  'c|BOYNEXTDOOR|Fadeaway',
+
+  // 하이틴·통통
+  'h|EVNNE|keshiki',
+  'h|TRENDZ|위로위로',
+  'h|ASCENDER|We belong togather',
+  'h|UNIVERSE LEAGUE|Butterfly',
+
+  // 몽환·신비
+  'm|AHOF|our story',
+  'm|AHOF|Run to you',
+  'm|ONEWE|Scenario',
+  'm|BOYS II PLANET|how to fly',
+
+  // 여름·바다
+  'y|AmbiO|BLUE SPLASH',
+  'y|WHIB|first love never die (ENG)',
+  'y|PLAVE|여섯 번째 여름',
+  'y|DRIPPIN|weekend',
+  'y|hrtz.wav|NINETEEN',
+  'y|B:DAWN|유월의 날씨',
+  'y|The Wind|WE GO',
+  'y|The Wind|ISLAND',
+
+  // 이지·산뜻
+  's|FANTASY BOYS|분명 그녀가 나를 보고 웃잖아',
+  's|ONEUS|Airplane',
+  's|LUCY|HIGHLIGHT',
+  's|n.SSign|Spice',
+  's|POW|항상 그 자리에 있어',
+  's|ASCENDER|BACK 2 ME',
+  's|TRENDZ|On My Knees',
+  's|The Wind|민들레',
+
+  // 청량·질주
+  'q|NCT DREAM|Trigger the fever',
+  'q|RIIZE|SOAR',
+  'q|DRIPPIN|OVERDRIVE',
+  'q|ENHYPEN|Shout out',
+  'q|EVNNE|Badder love',
+  'q|ONF|Complete',
+  'q|RIIZE|In a Loop',
+  'q|ZEROBASEONE|Star eyes',
+  'q|ZEROBASEONE|LOVEPOCALYPSE',
+  'q|CIX|LOST',
+  'q|RIIZE|Rise Over',
+  
+  // 노을, 잔잔
+  'n|NCT DREAM|on the way',
+  'n|TWS|내일이 되어줄게',
+  "n|TIOT|I Don't Wanna Wait",
+  'n|hrtz.wav|ALIVE',
+  'n|TWS|fire confetti',
+  'n|hrtz.wav|Play My Guitar',
+  'n|TIOT|그 계절 긴 터널을 지나',
+];
+
+// 가수 한글 검색용
+var K={
+  'TWS':'투어스',
+  'BOYNEXTDOOR':'보이넥스트도어',
+  'NCT DREAM':'엔시티 드림',
+  'EVNNE':'이븐',
+  'RIIZE':'라이즈',
+  'ZEROBASEONE':'제로베이스원',
+  'DRIPPIN':'드리핀',
+  'FANTASY BOYS':'판타지보이즈',
+  'ONEUS':'원어스',
+  'LUCY':'루시',
+  'ONEWE':'원위',
+  'AmbiO':'엠비오',
+  'WHIB':'휘브',
+  'PLAVE':'플레이브',
+  'ONF':'온앤오프',
+  'CIX':'씨아이엑스',
+  'ENHYPEN':'엔하이픈',
+  'AHOF':'아홉',
+  'ASCENDER':'어센더',
+  'UNIVERSE LEAGUE':'유니버스리그',
+  'BOYS II PLANET':'보이즈플래닛 보이즈2플래닛 보이즈투플래닛 보이즈플래닛2 보플 보플2',
+  'The Wind':'더윈드',
+  'n.SSign':'엔싸인',
+  'TRENDZ':'트렌드지',
+  'hrtz.wav':'하츠웨이브',
+  'POW':'파우',
+  'B:DAWN':'비던',
+  'TIOT':'티아이오티'
+};
+
+// 노래 데이터 변환
+var S=R.map(function(r){
+  var p=r.split('|');
+  return {
+    g:p[0],
+    a:p[1],
+    t:p[2]
+  };
+});
+
+// HTML 문자 처리
+function esc(s){
+  return String(s).replace(/[&<>"]/g,function(c){
+    return {
+      '&':'&amp;',
+      '<':'&lt;',
+      '>':'&gt;',
+      '"':'&quot;'
+    }[c];
+  });
+}
+
+// 검색어 정리
+function nm(s){
+  return String(s).toLowerCase().replace(/[\s.]/g,'');
+}
+
+var cur='all';
+var kw='';
+
+// 메인 목록 그리기
 function draw(){
-nav.innerHTML=[['all','전체']].concat(G.map(function(g){return [g[0],SH[g[0]]]})).map(function(t){var n=S.filter(function(s){return (t[0]==='all'||s.g===t[0])&&ok(s)}).length;return '<button class="tab" data-k="'+t[0]+'" aria-pressed="'+(cur===t[0])+'">'+t[1]+' '+n+'</button>'}).join('');
-var h=G.filter(function(g){return cur==='all'||g[0]===cur}).map(function(g){
-var rows=S.filter(function(s){return s.g===g[0]&&ok(s)});
-if(!rows.length)return '';
-return '<section><h2>'+g[1]+'<small>'+rows.length+'곡</small></h2><ol>'+rows.map(function(s){return '<li><a class="t'+(s.f?' f':'')+'" href="'+s.u+'" target="_blank" rel="noopener">'+esc(s.t)+'</a><span class="a">'+esc(s.a)+'</span></li>'}).join('')+'</ol></section>'}).join('');
-out.innerHTML=h||'<p class="empty">맞는 노래가 없어. 검색어나 최애만 버튼을 바꿔봐.</p>'}
-nav.addEventListener('click',function(e){var k=e.target.getAttribute('data-k');if(k){cur=k;draw()}});
-document.getElementById('q').addEventListener('input',function(e){kw=nm(e.target.value);draw()});
-document.getElementById('fav').addEventListener('click',function(e){onlyFav=!onlyFav;e.target.setAttribute('aria-pressed',onlyFav);draw()});
+
+  document.getElementById('count').textContent=
+    S.length+'곡';
+
+  var nav=document.getElementById('nav');
+
+  nav.innerHTML=[['all','전체']].concat(
+    G.map(function(g){
+      return [g[0],SH[g[0]]];
+    })
+  ).map(function(t){
+
+    var n=S.filter(function(s){
+      return (t[0]==='all'||s.g===t[0])&&
+        nm(s.t+' '+s.a+' '+(K[s.a]||'')).includes(kw);
+    }).length;
+
+    return '<button class="tab" data-k="'+t[0]+'" aria-pressed="'+
+      (cur===t[0])+'">'+esc(t[1])+' '+n+'</button>';
+
+  }).join('');
+
+  var html=G.filter(function(g){
+    return cur==='all'||g[0]===cur;
+  }).map(function(g){
+
+    var rows=S.filter(function(s){
+      return s.g===g[0]&&
+        nm(s.t+' '+s.a+' '+(K[s.a]||'')).includes(kw);
+    });
+
+    // 같은 가수끼리 모으기
+    rows.sort(function(a,b){
+      return a.a.localeCompare(b.a,'ko');
+    });
+
+    if(!rows.length)return '';
+
+    return '<section><h2>'+esc(g[1])+
+      '<small>'+rows.length+'곡</small></h2><ol>'+
+
+      rows.map(function(s){
+        return '<li>'+
+          '<span class="song-title">'+
+          esc(s.t)+'</span>'+
+          '<span class="artist">'+esc(s.a)+'</span>'+
+          '</li>';
+      }).join('')+
+
+      '</ol></section>';
+
+  }).join('');
+
+  document.getElementById('out').innerHTML=
+    html||'<p class="empty">검색 결과가 없어.</p>';
+}
+
+// 검색
+document.getElementById('q').addEventListener('input',function(e){
+  kw=nm(e.target.value);
+  draw();
+});
+
+// 카테고리 선택
+document.getElementById('nav').addEventListener('click',function(e){
+  var k=e.target.getAttribute('data-k');
+
+  if(k!==null){
+    cur=k;
+    draw();
+  }
+});
+
 draw();
+var SHEET_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vTVgBpQSWTIP1A-9w9WGLBord8O-w7WoHLuqJSMNH8Rgu2VYBKIzyjPH0npY_ah65ylD4WiyN0HRCrv/pub?gid=2089950727&single=true&output=csv';
+
+function parseCSV(t){
+  var rows=[],r=[],c='',q=false;
+  for(var i=0;i<t.length;i++){
+    var ch=t[i];
+    if(q){
+      if(ch==='"'){ if(t[i+1]==='"'){c+='"';i++} else q=false }
+      else c+=ch;
+    }else if(ch==='"') q=true;
+    else if(ch===','){r.push(c);c=''}
+    else if(ch==='\n'||ch==='\r'){
+      if(ch==='\r'&&t[i+1]==='\n')i++;
+      r.push(c);rows.push(r);r=[];c='';
+    }else c+=ch;
+  }
+  if(c||r.length){r.push(c);rows.push(r)}
+  return rows;
+}
+
+var NAME2CODE={};
+G.forEach(function(g){NAME2CODE[g[0]]=g[0];NAME2CODE[SH[g[0]]]=g[0]});
+
+fetch(SHEET_URL+'&t='+Date.now())
+  .then(function(r){return r.text()})
+  .then(function(t){
+    var rows=parseCSV(t).slice(1).filter(function(r){return r[1]&&r[2]});
+    S=rows.map(function(r){
+      var a=r[1].trim();
+      if(r[3]&&r[3].trim())K[a]=r[3].trim();
+      return {g:NAME2CODE[(r[0]||'').trim()]||'u',a:a,t:r[2].trim()};
+    });
+    draw();
+  })
+  .catch(function(){});
 </script>
 </body>
 </html>
